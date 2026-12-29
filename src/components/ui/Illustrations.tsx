@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import regeneratedHeroImage from '../../assets/images/regenerated_image_1792524882618.png';
+import { assetUrl } from '../../lib/utils';
 
 // Hero Composition: Applied AI Learning Architecture Image
 export function ArchitectureIllustration({ className = '' }: { className?: string }) {
@@ -26,7 +27,7 @@ interface FounderInsigniaProps {
 // Founder Academic Monogram / Portrait Insignia
 export function FounderInsignia({
   className = '',
-  imageSrc = '/assets/aistudio/WhatsApp_Image_2026-10-26_at_12.33.30_PM_7b268798.jpeg',
+  imageSrc = assetUrl('/assets/aistudio/WhatsApp_Image_2026-10-26_at_12.33.30_PM_7b268798.jpeg'),
   altText = 'Abhishek Sharma, Founder and Lead Educator'
 }: FounderInsigniaProps) {
   const [imageError, setImageError] = useState(false);

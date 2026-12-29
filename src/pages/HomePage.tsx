@@ -3,6 +3,8 @@ import { useNavigation } from '../context/NavigationContext';
 import { SEOHead } from '../components/layout/SEOHead';
 import { ArchitectureIllustration } from '../components/ui/Illustrations';
 import { Programme, ResourceArticle } from '../types';
+import { assetUrl } from '../lib/utils';
+import { fetchProgrammes, fetchResources } from '../lib/publicData';
 import {
   ArrowRight,
   Briefcase,
@@ -17,15 +19,8 @@ export function HomePage() {
   const [resources, setResources] = useState<ResourceArticle[]>([]);
 
   useEffect(() => {
-    fetch('/api/programmes')
-      .then((r) => r.json())
-      .then((d) => setFeaturedProgrammes((d.data || []).slice(0, 4)))
-      .catch(() => {});
-
-    fetch('/api/resources')
-      .then((r) => r.json())
-      .then((d) => setResources((d.data || []).slice(0, 3)))
-      .catch(() => {});
+    fetchProgrammes().then((d) => setFeaturedProgrammes(d.slice(0, 4)));
+    fetchResources().then((d) => setResources(d.slice(0, 3)));
   }, []);
 
   return (
@@ -108,7 +103,7 @@ export function HomePage() {
                 <div
                   className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none corporate-card-silhouette"
                   style={{
-                    backgroundImage: `url('/assets/aistudio/download__4__a9495770.jfif')`,
+                    backgroundImage: `url('${assetUrl('/assets/aistudio/download__4__a9495770.jfif')}')`,
                     backgroundPosition: 'center 35%',
                     backgroundSize: 'cover'
                   }}
@@ -159,7 +154,7 @@ export function HomePage() {
                 <div
                   className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none college-card-silhouette"
                   style={{
-                    backgroundImage: `url('/assets/aistudio/download__6__e0e6d9e1.jfif')`,
+                    backgroundImage: `url('${assetUrl('/assets/aistudio/download__6__e0e6d9e1.jfif')}')`,
                     backgroundPosition: 'center 45%',
                     backgroundSize: 'cover'
                   }}
@@ -210,7 +205,7 @@ export function HomePage() {
                 <div
                   className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none student-card-silhouette"
                   style={{
-                    backgroundImage: `url('/assets/aistudio/Monochrome_Chalkboard_Lecture_e0ef3e77.png')`,
+                    backgroundImage: `url('${assetUrl('/assets/aistudio/Monochrome_Chalkboard_Lecture_e0ef3e77.png')}')`,
                     backgroundPosition: 'center 45%',
                     backgroundSize: 'cover'
                   }}
@@ -293,7 +288,7 @@ export function HomePage() {
                       <div
                         className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none genai-card-bg"
                         style={{
-                          backgroundImage: `url('/assets/aistudio/Gemini_Generated_Image_vr4mz6vr4mz6vr4m_bb8d7c18.png')`,
+                          backgroundImage: `url('${assetUrl('/assets/aistudio/Gemini_Generated_Image_vr4mz6vr4mz6vr4m_bb8d7c18.png')}')`,
                           backgroundPosition: 'center 50%',
                           backgroundSize: 'cover'
                         }}
@@ -309,7 +304,7 @@ export function HomePage() {
                       <div
                         className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none prompt-card-bg"
                         style={{
-                          backgroundImage: `url('/assets/aistudio/Gemini_Generated_Image_5lqd9s5lqd9s5lqd_faa1c6fe.png')`,
+                          backgroundImage: `url('${assetUrl('/assets/aistudio/Gemini_Generated_Image_5lqd9s5lqd9s5lqd_faa1c6fe.png')}')`,
                           backgroundPosition: 'center 40%',
                           backgroundSize: 'cover'
                         }}
@@ -325,7 +320,7 @@ export function HomePage() {
                       <div
                         className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none agentic-card-bg"
                         style={{
-                          backgroundImage: `url('/assets/aistudio/Gemini_Generated_Image_ophxk8ophxk8ophx_cf83f4ac.png')`,
+                          backgroundImage: `url('${assetUrl('/assets/aistudio/Gemini_Generated_Image_ophxk8ophxk8ophx_cf83f4ac.png')}')`,
                           backgroundPosition: 'center 45%',
                           backgroundSize: 'cover'
                         }}
@@ -341,7 +336,7 @@ export function HomePage() {
                       <div
                         className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none n8n-card-bg"
                         style={{
-                          backgroundImage: `url('/assets/aistudio/Gemini_Generated_Image_6qy8pn6qy8pn6qy8_802db5ce.png')`,
+                          backgroundImage: `url('${assetUrl('/assets/aistudio/Gemini_Generated_Image_6qy8pn6qy8pn6qy8_802db5ce.png')}')`,
                           backgroundPosition: 'center 45%',
                           backgroundSize: 'cover'
                         }}
@@ -357,7 +352,7 @@ export function HomePage() {
                       <div
                         className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none programme-card-mesh"
                         style={{
-                          backgroundImage: `url('/assets/aistudio/Neural_Network_Profile_6c361860.png')`,
+                          backgroundImage: `url('${assetUrl('/assets/aistudio/Neural_Network_Profile_6c361860.png')}')`,
                           backgroundPosition: 'right center',
                           backgroundSize: 'cover'
                         }}
@@ -627,7 +622,7 @@ export function HomePage() {
                 <div
                   className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none project-card-bg"
                   style={{
-                    backgroundImage: `url('/assets/aistudio/Neon_Neural_Network_in_Deep_Space_8a323c43.png')`,
+                    backgroundImage: `url('${assetUrl('/assets/aistudio/Neon_Neural_Network_in_Deep_Space_8a323c43.png')}')`,
                     backgroundPosition: 'right center',
                     backgroundSize: 'cover'
                   }}
@@ -658,7 +653,7 @@ export function HomePage() {
                 <div
                   className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none project-card-bg"
                   style={{
-                    backgroundImage: `url('/assets/aistudio/Neon_Cyber_Grid_Landscape_115ef9a4.png')`,
+                    backgroundImage: `url('${assetUrl('/assets/aistudio/Neon_Cyber_Grid_Landscape_115ef9a4.png')}')`,
                     backgroundPosition: 'center bottom',
                     backgroundSize: 'cover'
                   }}
@@ -689,7 +684,7 @@ export function HomePage() {
                 <div
                   className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none project-card-bg"
                   style={{
-                    backgroundImage: `url('/assets/aistudio/Neon_Sci-Fi_Network_Interface_ea0cd9e0.png')`,
+                    backgroundImage: `url('${assetUrl('/assets/aistudio/Neon_Sci-Fi_Network_Interface_ea0cd9e0.png')}')`,
                     backgroundPosition: 'center',
                     backgroundSize: 'cover'
                   }}

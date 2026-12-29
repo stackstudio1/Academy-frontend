@@ -9,3 +9,4 @@ coverage/
 .aistudio/
 data/database.json
 data/*.tmp
+server.js

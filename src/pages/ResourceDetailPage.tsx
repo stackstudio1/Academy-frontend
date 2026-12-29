@@ -3,6 +3,7 @@ import { useNavigation } from '../context/NavigationContext';
 import { SEOHead } from '../components/layout/SEOHead';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { ResourceArticle } from '../types';
+import { fetchResourceBySlug } from '../lib/publicData';
 import { FounderInsignia } from '../components/ui/Illustrations';
 import { CheckCircle2, Share2 } from 'lucide-react';
 
@@ -13,13 +14,10 @@ export function ResourceDetailPage({ slug }: { slug: string }) {
   const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
-    fetch(`/api/resources/${slug}`)
-      .then((r) => r.json())
-      .then((d) => {
-        setArticle(d.data || null);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    fetchResourceBySlug(slug).then((d) => {
+      setArticle(d);
+      setLoading(false);
+    });
   }, [slug]);
 
   const handleShare = () => {

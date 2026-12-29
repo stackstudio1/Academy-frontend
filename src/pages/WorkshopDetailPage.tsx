@@ -3,6 +3,7 @@ import { useNavigation } from '../context/NavigationContext';
 import { SEOHead } from '../components/layout/SEOHead';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { WorkshopFormat } from '../types';
+import { fetchWorkshopBySlug } from '../lib/publicData';
 import { FounderInsignia } from '../components/ui/Illustrations';
 import { CheckCircle2 } from 'lucide-react';
 
@@ -12,13 +13,10 @@ export function WorkshopDetailPage({ slug }: { slug: string }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`/api/workshops/${slug}`)
-      .then((r) => r.json())
-      .then((d) => {
-        setWorkshop(d.data || null);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    fetchWorkshopBySlug(slug).then((d) => {
+      setWorkshop(d);
+      setLoading(false);
+    });
   }, [slug]);
 
   if (loading) {

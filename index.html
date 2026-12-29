@@ -7,6 +7,23 @@
     <meta name="description" content="Practical AI training for corporate teams, colleges, and future professionals. Hands-on workshops, agentic AI, and business-focused projects led by Abhishek Sharma (MSc AI/ML)." />
     <link rel="canonical" href="https://mindwash.ai/" />
     
+    <!-- Restore SPA route after GitHub Pages 404 redirect -->
+    <script>
+      (function (l) {
+        if (l.search && l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          var base = l.pathname.replace(/\/$/, '');
+          window.history.replaceState(null, null, base + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+
     <!-- Prevent Flash of Incorrect Theme (FOUC) -->
     <script>
       (function () {

@@ -3,6 +3,7 @@ import { useNavigation } from '../context/NavigationContext';
 import { SEOHead } from '../components/layout/SEOHead';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { LearningPath } from '../types';
+import { fetchLearningPaths } from '../lib/publicData';
 import { CheckCircle2 } from 'lucide-react';
 
 export function LearningPathsPage() {
@@ -10,10 +11,7 @@ export function LearningPathsPage() {
   const [paths, setPaths] = useState<LearningPath[]>([]);
 
   useEffect(() => {
-    fetch('/api/learning-paths')
-      .then((r) => r.json())
-      .then((d) => setPaths(d.data || []))
-      .catch(() => {});
+    fetchLearningPaths().then((d) => setPaths(d));
   }, []);
 
   return (

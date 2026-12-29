@@ -3,16 +3,14 @@ import { useNavigation } from '../context/NavigationContext';
 import { SEOHead } from '../components/layout/SEOHead';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { SampleProject } from '../types';
+import { fetchProjects } from '../lib/publicData';
 
 export function ProjectsPage() {
   const { openTrainingModal } = useNavigation();
   const [projects, setProjects] = useState<SampleProject[]>([]);
 
   useEffect(() => {
-    fetch('/api/projects')
-      .then((r) => r.json())
-      .then((d) => setProjects(d.data || []))
-      .catch(() => {});
+    fetchProjects().then((d) => setProjects(d));
   }, []);
 
   return (

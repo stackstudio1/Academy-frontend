@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: mindwash-ai-academy
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_EMAIL
+        value: admin@mindwash.ai
+      - key: ADMIN_INITIAL_PASSWORD
+        generateValue: true
+      - key: ADMIN_SESSION_SECRET
+        generateValue: true

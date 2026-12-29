@@ -3,6 +3,7 @@ import { useNavigation } from '../context/NavigationContext';
 import { SEOHead } from '../components/layout/SEOHead';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { Programme } from '../types';
+import { fetchProgrammeBySlug } from '../lib/publicData';
 import {
   CheckCircle2,
   ChevronDown,
@@ -18,13 +19,10 @@ export function ProgrammeDetailPage({ slug }: { slug: string }) {
   const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
-    fetch(`/api/programmes/${slug}`)
-      .then((r) => r.json())
-      .then((d) => {
-        setProgramme(d.data || null);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    fetchProgrammeBySlug(slug).then((d) => {
+      setProgramme(d);
+      setLoading(false);
+    });
   }, [slug]);
 
   const handleShare = () => {

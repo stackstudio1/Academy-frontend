@@ -10,8 +10,24 @@ interface NavigationContextType {
 
 const NavigationContext = createContext<NavigationContextType | undefined>(undefined);
 
+const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+
+function getCurrentRoute(): string {
+  const pathname = window.location.pathname;
+  const stripped =
+    BASE_PATH && (pathname === BASE_PATH || pathname.startsWith(`${BASE_PATH}/`))
+      ? pathname.slice(BASE_PATH.length) || '/'
+      : pathname || '/';
+  return stripped + window.location.search;
+}
+
+function toFullUrl(to: string): string {
+  if (!BASE_PATH) return to;
+  return `${BASE_PATH}${to.startsWith('/') ? to : `/${to}`}`;
+}
+
 export function NavigationProvider({ children }: { children: ReactNode }) {
-  const [path, setPath] = useState<string>(() => window.location.pathname + window.location.search);
+  const [path, setPath] = useState<string>(() => getCurrentRoute());
   const [activeModal, setActiveModal] = useState<{
     type: 'corporate' | 'college' | 'programme' | 'workshop';
     contextSlug?: string;
@@ -19,7 +35,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const handlePopState = () => {
-      setPath(window.location.pathname + window.location.search);
+      setPath(getCurrentRoute());
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -27,7 +43,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
   const navigate = (to: string) => {
     if (to === path) return;
-    window.history.pushState({}, '', to);
+    window.history.pushState({}, '', toFullUrl(to));
     setPath(to);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

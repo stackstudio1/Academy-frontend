@@ -3,6 +3,7 @@ import { useNavigation } from '../context/NavigationContext';
 import { SEOHead } from '../components/layout/SEOHead';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { WorkshopFormat } from '../types';
+import { fetchWorkshops } from '../lib/publicData';
 import { Clock, Calendar, ChevronRight, Bell } from 'lucide-react';
 
 export function WorkshopsPage() {
@@ -12,10 +13,7 @@ export function WorkshopsPage() {
   const [audienceFilter, setAudienceFilter] = useState<'all' | 'corporate' | 'college'>('all');
 
   useEffect(() => {
-    fetch('/api/workshops')
-      .then((r) => r.json())
-      .then((d) => setWorkshops(d.data || []))
-      .catch(() => {});
+    fetchWorkshops().then((d) => setWorkshops(d));
   }, []);
 
   const filtered = workshops.filter((w) => {

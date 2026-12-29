@@ -3,6 +3,7 @@ import { useNavigation } from '../context/NavigationContext';
 import { SEOHead } from '../components/layout/SEOHead';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { ResourceArticle } from '../types';
+import { fetchResources } from '../lib/publicData';
 import { ChevronRight } from 'lucide-react';
 
 export function ResourcesPage() {
@@ -10,10 +11,7 @@ export function ResourcesPage() {
   const [articles, setArticles] = useState<ResourceArticle[]>([]);
 
   useEffect(() => {
-    fetch('/api/resources')
-      .then((r) => r.json())
-      .then((d) => setArticles(d.data || []))
-      .catch(() => {});
+    fetchResources().then((d) => setArticles(d));
   }, []);
 
   return (

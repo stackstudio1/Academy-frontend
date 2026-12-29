@@ -3,6 +3,7 @@ import { useNavigation } from '../context/NavigationContext';
 import { SEOHead } from '../components/layout/SEOHead';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { Programme } from '../types';
+import { fetchProgrammes } from '../lib/publicData';
 import { Search, Filter, RotateCcw, ChevronRight } from 'lucide-react';
 
 export function ProgrammesPage() {
@@ -33,13 +34,10 @@ export function ProgrammesPage() {
   });
 
   useEffect(() => {
-    fetch('/api/programmes')
-      .then((r) => r.json())
-      .then((d) => {
-        setProgrammes(d.data || []);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    fetchProgrammes().then((d) => {
+      setProgrammes(d);
+      setLoading(false);
+    });
   }, []);
 
   // Sync state to shareable URL params
