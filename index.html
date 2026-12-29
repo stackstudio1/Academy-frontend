@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindWash AI Academy | Practical AI Training for Teams, Colleges & Professionals</title>
+    <meta name="description" content="Practical AI training for corporate teams, colleges, and future professionals. Hands-on workshops, agentic AI, and business-focused projects led by Abhishek Sharma (MSc AI/ML)." />
+    <link rel="canonical" href="https://mindwash.ai/" />
+    
+    <!-- Prevent Flash of Incorrect Theme (FOUC) -->
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('mindwash_theme_mode');
+          var mode = saved === 'dark' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', mode);
+          document.documentElement.style.colorScheme = mode;
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mindwash.ai/" />
+    <meta property="og:title" content="MindWash AI Academy | Practical AI Training for Teams, Colleges & Professionals" />
+    <meta property="og:description" content="Practical AI training for corporate teams, colleges, and future professionals. Hands-on workshops, agentic AI, and business-focused projects." />
+    <meta property="og:site_name" content="MindWash AI Academy" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MindWash AI Academy | Practical AI Training for Teams, Colleges & Professionals" />
+    <meta name="twitter:description" content="Practical AI training for corporate teams, colleges, and future professionals. Hands-on workshops, agentic AI, and business-focused projects." />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
+    <!-- Schema.org EducationalOrganization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "MindWash AI Academy",
+      "url": "https://mindwash.ai",
+      "logo": "https://mindwash.ai/logo.png",
+      "description": "Practical AI training and workshops for corporate teams, colleges, and working professionals.",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "MindWash AI",
+        "url": "https://mindwashai.com"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Abhishek Sharma",
+        "jobTitle": "AI Engineer, Educator & Consultant",
+        "alumniOf": "MSc in Artificial Intelligence & Machine Learning"
+      },
+      "slogan": "Learn AI. Build Skills. Create Impact."
+    }
+    </script>
+  </head>
+  <body class="bg-[var(--color-background)] text-[var(--color-heading)] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1220" />
+      <stop offset="52%" stop-color="#172844" />
+      <stop offset="100%" stop-color="#1E1B4B" />
+    </linearGradient>
+    <radialGradient id="indigoGlow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#6F00EE" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#6F00EE" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="iceGlow" cx="78%" cy="24%" r="35%">
+      <stop offset="0%" stop-color="#8FB5EB" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#8FB5EB" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172844" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0.96" />
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6F00EE" />
+      <stop offset="100%" stop-color="#4A00A8" />
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8FB5EB" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#C6D9F5" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#6F00EE" stop-opacity="0.9" />
+    </linearGradient>
+    <pattern id="isoGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#8FB5EB" stroke-width="1" stroke-opacity="0.12" />
+    </pattern>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#050914" flood-opacity="0.55" />
+    </filter>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="1200" height="750" rx="32" fill="url(#bgGrad)" />
+  <rect width="1200" height="750" rx="32" fill="url(#isoGrid)" />
+  <circle cx="600" cy="360" r="460" fill="url(#indigoGlow)" />
+  <circle cx="920" cy="190" r="320" fill="url(#iceGlow)" />
+
+  <!-- Subtle Perspective Horizon Lines -->
+  <g stroke="#8FB5EB" stroke-opacity="0.16" stroke-width="1.5">
+    <path d="M 80 610 L 1120 610" />
+    <path d="M 140 665 L 1060 665" />
+    <path d="M 280 610 L 160 720" />
+    <path d="M 600 610 L 600 720" />
+    <path d="M 920 610 L 1040 720" />
+  </g>
+
+  <!-- Connecting Data Pipelines -->
+  <g fill="none" stroke="url(#beamGrad)" stroke-width="3.5" stroke-linecap="round">
+    <path d="M 350 270 C 430 270, 440 340, 500 340" />
+    <path d="M 350 450 C 430 450, 440 390, 500 390" />
+    <path d="M 700 340 C 760 340, 770 265, 850 265" />
+    <path d="M 700 390 C 760 390, 770 455, 850 455" />
+  </g>
+
+  <!-- Glowing Data Particles on Pipelines -->
+  <g filter="url(#neonGlow)">
+    <circle cx="425" cy="304" r="6" fill="#C6D9F5" />
+    <circle cx="425" cy="422" r="6" fill="#8FB5EB" />
+    <circle cx="775" cy="302" r="6" fill="#C6D9F5" />
+    <circle cx="775" cy="424" r="6" fill="#8FB5EB" />
+  </g>
+
+  <!-- LEFT NODE 1: Context & RAG Pipeline -->
+  <g filter="url(#softShadow)" transform="translate(90, 175)">
+    <rect width="260" height="175" rx="22" fill="url(#cardGrad)" stroke="#8FB5EB" stroke-opacity="0.45" stroke-width="1.5" />
+    <rect x="24" y="24" width="44" height="44" rx="12" fill="#6F00EE" fill-opacity="0.25" stroke="#8FB5EB" stroke-width="1.5" />
+    <!-- Database / Vector Icon -->
+    <ellipse cx="46" cy="38" rx="11" ry="5" stroke="#C6D9F5" stroke-width="2" />
+    <path d="M 35 38 V 52 C 35 55, 57 55, 57 52 V 38" stroke="#C6D9F5" stroke-width="2" />
+    <path d="M 35 45 C 35 48, 57 48, 57 45" stroke="#8FB5EB" stroke-width="2" />
+
+    <text x="84" y="42" fill="#8FB5EB" font-family="'Exo 2', sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">STAGE 01</text>
+    <text x="84" y="64" fill="#FFFFFF" font-family="'Exo 2', sans-serif" font-size="18" font-weight="700">Knowledge &amp; RAG</text>
+
+    <rect x="24" y="88" width="212" height="28" rx="8" fill="#172844" stroke="#30425E" />
+    <circle cx="40" cy="102" r="4" fill="#8FB5EB" />
+    <text x="54" y="107" fill="#DCE8FA" font-family="'Exo 2', sans-serif" font-size="13" font-weight="500">Vector Embeddings</text>
+
+    <rect x="24" y="124" width="212" height="28" rx="8" fill="#172844" stroke="#30425E" />
+    <circle cx="40" cy="138" r="4" fill="#6F00EE" />
+    <text x="54" y="143" fill="#DCE8FA" font-family="'Exo 2', sans-serif" font-size="13" font-weight="500">Semantic Grounding</text>
+  </g>
+
+  <!-- LEFT NODE 2: Python & ML Foundations -->
+  <g filter="url(#softShadow)" transform="translate(90, 380)">
+    <rect width="260" height="175" rx="22" fill="url(#cardGrad)" stroke="#8FB5EB" stroke-opacity="0.45" stroke-width="1.5" />
+    <rect x="24" y="24" width="44" height="44" rx="12" fill="#6F00EE" fill-opacity="0.25" stroke="#8FB5EB" stroke-width="1.5" />
+    <!-- Code Terminal Icon -->
+    <path d="M 38 40 L 45 46 L 38 52 M 48 52 H 56" stroke="#C6D9F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <text x="84" y="42" fill="#8FB5EB" font-family="'Exo 2', sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">STAGE 02</text>
+    <text x="84" y="64" fill="#FFFFFF" font-family="'Exo 2', sans-serif" font-size="18" font-weight="700">Applied ML &amp; Data</text>
+
+    <rect x="24" y="88" width="212" height="28" rx="8" fill="#172844" stroke="#30425E" />
+    <circle cx="40" cy="102" r="4" fill="#8FB5EB" />
+    <text x="54" y="107" fill="#DCE8FA" font-family="'Exo 2', sans-serif" font-size="13" font-weight="500">Python &amp; SQL Pipelines</text>
+
+    <rect x="24" y="124" width="212" height="28" rx="8" fill="#172844" stroke="#30425E" />
+    <circle cx="40" cy="138" r="4" fill="#6F00EE" />
+    <text x="54" y="143" fill="#DCE8FA" font-family="'Exo 2', sans-serif" font-size="13" font-weight="500">Predictive Models</text>
+  </g>
+
+  <!-- CENTER CORE: Agentic AI Hub -->
+  <g filter="url(#softShadow)" transform="translate(470, 215)">
+    <!-- Outer Halo Ring -->
+    <circle cx="130" cy="150" r="142" fill="none" stroke="#8FB5EB" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6" />
+    <circle cx="130" cy="150" r="122" fill="none" stroke="#6F00EE" stroke-opacity="0.45" stroke-width="2" />
+
+    <rect width="260" height="300" rx="28" fill="url(#coreGrad)" stroke="#C6D9F5" stroke-width="2" />
+
+    <!-- Core Emblem -->
+    <circle cx="130" cy="88" r="42" fill="#172844" stroke="#8FB5EB" stroke-width="2" />
+    <!-- Neural Network Hexagon inside Emblem -->
+    <polygon points="130,60 154,74 154,102 130,116 106,102 106,74" fill="none" stroke="#C6D9F5" stroke-width="2" />
+    <circle cx="130" cy="88" r="8" fill="#6F00EE" stroke="#FFFFFF" stroke-width="2" />
+    <line x1="130" y1="60" x2="130" y2="80" stroke="#8FB5EB" stroke-width="1.5" />
+    <line x1="154" y1="74" x2="137" y2="84" stroke="#8FB5EB" stroke-width="1.5" />
+    <line x1="154" y1="102" x2="137" y2="92" stroke="#8FB5EB" stroke-width="1.5" />
+    <line x1="130" y1="116" x2="130" y2="96" stroke="#8FB5EB" stroke-width="1.5" />
+    <line x1="106" y1="102" x2="123" y2="92" stroke="#8FB5EB" stroke-width="1.5" />
+    <line x1="106" y1="74" x2="123" y2="84" stroke="#8FB5EB" stroke-width="1.5" />
+
+    <text x="130" y="156" text-anchor="middle" fill="#DCE8FA" font-family="'Exo 2', sans-serif" font-size="12" font-weight="700" letter-spacing="2">CORE ENGINE</text>
+    <text x="130" y="182" text-anchor="middle" fill="#FFFFFF" font-family="'Exo 2', sans-serif" font-size="22" font-weight="800">Agentic AI Systems</text>
+
+    <rect x="26" y="204" width="208" height="32" rx="10" fill="#172844" fill-opacity="0.65" stroke="#8FB5EB" stroke-opacity="0.5" />
+    <text x="130" y="225" text-anchor="middle" fill="#FFFFFF" font-family="'Exo 2', sans-serif" font-size="13" font-weight="600">Multi-Step Tool Reasoning</text>
+
+    <rect x="26" y="246" width="208" height="32" rx="10" fill="#172844" fill-opacity="0.65" stroke="#8FB5EB" stroke-opacity="0.5" />
+    <text x="130" y="267" text-anchor="middle" fill="#FFFFFF" font-family="'Exo 2', sans-serif" font-size="13" font-weight="600">n8n Workflow Orchestration</text>
+  </g>
+
+  <!-- RIGHT NODE 1: Enterprise Solutions -->
+  <g filter="url(#softShadow)" transform="translate(850, 175)">
+    <rect width="260" height="175" rx="22" fill="url(#cardGrad)" stroke="#8FB5EB" stroke-opacity="0.45" stroke-width="1.5" />
+    <rect x="24" y="24" width="44" height="44" rx="12" fill="#6F00EE" fill-opacity="0.25" stroke="#8FB5EB" stroke-width="1.5" />
+    <!-- Rocket / Impact Icon -->
+    <path d="M 46 34 C 52 34, 56 40, 56 48 L 46 58 L 36 48 C 36 40, 40 34, 46 34 Z" stroke="#C6D9F5" stroke-width="2" />
+    <circle cx="46" cy="45" r="3" fill="#8FB5EB" />
+
+    <text x="84" y="42" fill="#8FB5EB" font-family="'Exo 2', sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">OUTCOME 01</text>
+    <text x="84" y="64" fill="#FFFFFF" font-family="'Exo 2', sans-serif" font-size="18" font-weight="700">Build Solutions</text>
+
+    <rect x="24" y="88" width="212" height="28" rx="8" fill="#172844" stroke="#30425E" />
+    <circle cx="40" cy="102" r="4" fill="#C6D9F5" />
+    <text x="54" y="107" fill="#DCE8FA" font-family="'Exo 2', sans-serif" font-size="13" font-weight="500">Production AI Assistants</text>
+
+    <rect x="24" y="124" width="212" height="28" rx="8" fill="#172844" stroke="#30425E" />
+    <circle cx="40" cy="138" r="4" fill="#8FB5EB" />
+    <text x="54" y="143" fill="#DCE8FA" font-family="'Exo 2', sans-serif" font-size="13" font-weight="500">Automated Operations</text>
+  </g>
+
+  <!-- RIGHT NODE 2: Real-World Impact -->
+  <g filter="url(#softShadow)" transform="translate(850, 380)">
+    <rect width="260" height="175" rx="22" fill="url(#cardGrad)" stroke="#8FB5EB" stroke-opacity="0.45" stroke-width="1.5" />
+    <rect x="24" y="24" width="44" height="44" rx="12" fill="#6F00EE" fill-opacity="0.25" stroke="#8FB5EB" stroke-width="1.5" />
+    <!-- Chart / Impact Icon -->
+    <path d="M 36 54 V 44 M 46 54 V 36 M 56 54 V 40" stroke="#C6D9F5" stroke-width="3" stroke-linecap="round" />
+
+    <text x="84" y="42" fill="#8FB5EB" font-family="'Exo 2', sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">OUTCOME 02</text>
+    <text x="84" y="64" fill="#FFFFFF" font-family="'Exo 2', sans-serif" font-size="18" font-weight="700">Create Impact</text>
+
+    <rect x="24" y="88" width="212" height="28" rx="8" fill="#172844" stroke="#30425E" />
+    <circle cx="40" cy="102" r="4" fill="#C6D9F5" />
+    <text x="54" y="107" fill="#DCE8FA" font-family="'Exo 2', sans-serif" font-size="13" font-weight="500">Executive BI Dashboards</text>
+
+    <rect x="24" y="124" width="212" height="28" rx="8" fill="#172844" stroke="#30425E" />
+    <circle cx="40" cy="138" r="4" fill="#8FB5EB" />
+    <text x="54" y="143" fill="#DCE8FA" font-family="'Exo 2', sans-serif" font-size="13" font-weight="500">Verified Capstone Portfolio</text>
+  </g>
+
+  <!-- Top Header Banner inside Image -->
+  <g transform="translate(90, 56)">
+    <rect width="1020" height="58" rx="16" fill="#172844" fill-opacity="0.85" stroke="#8FB5EB" stroke-opacity="0.35" />
+    <circle cx="32" cy="29" r="6" fill="#6F00EE" stroke="#C6D9F5" stroke-width="2" />
+    <text x="52" y="34" fill="#DCE8FA" font-family="'Exo 2', sans-serif" font-size="15" font-weight="700" letter-spacing="1.2">MINDWASH AI ACADEMY · APPLIED AI LEARNING ARCHITECTURE</text>
+    <text x="988" y="34" text-anchor="end" fill="#8FB5EB" font-family="'Exo 2', sans-serif" font-size="14" font-weight="600">LEARN → BUILD → IMPACT</text>
+  </g>
+
+  <!-- Bottom Caption Bar inside Image -->
+  <g transform="translate(90, 625)">
+    <rect width="1020" height="54" rx="14" fill="#0B1220" fill-opacity="0.8" stroke="#30425E" />
+    <text x="28" y="32" fill="#DCE8FA" font-family="'Exo 2', sans-serif" font-size="14" font-weight="500">Hands-On Lab Execution · Corporate Teams, Universities &amp; Emerging Engineers</text>
+    <text x="992" y="32" text-anchor="end" fill="#C6D9F5" font-family="'Exo 2', sans-serif" font-size="14" font-weight="700">Led by Abhishek Sharma (MSc AI/ML)</text>
+  </g>
+</svg>

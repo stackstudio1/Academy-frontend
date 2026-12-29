@@ -1,0 +1,6 @@
+{
+  "name": "MindWash AI Academy",
+  "description": "Practical AI training for teams, colleges, and future professionals. Led by Abhishek Sharma (MSc AI/ML). Build real skills through hands-on workshops and business-connected projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

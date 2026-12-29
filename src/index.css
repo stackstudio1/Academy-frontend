@@ -1,0 +1,1253 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Exo 2', sans-serif;
+  --font-sans: 'Exo 2', sans-serif;
+  --font-mono: 'Exo 2', sans-serif;
+}
+
+/* ==========================================================================
+   CENTRALIZED THEME SYSTEM: DAY MODE (ROYAL ICE BLUE) & NIGHT MODE (DARK NAVY)
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Mandatory Day Mode Palette */
+  --color-background: #C6D9F5;
+  --color-surface: #DCE8FA;
+  --color-surface-elevated: #DCE8FA;
+  --color-card-nested: #C6D9F5;
+  --color-input-bg: #C6D9F5;
+  --color-surface-contrast: #172844;
+  --color-contrast-nested: #344D70;
+  --color-contrast-heading: #FFFFFF;
+  --color-contrast-text: #DCE8FA;
+  --color-primary: #6F00EE;
+  --color-primary-hover: #5B00C9;
+  --color-heading: #172844;
+  --color-text: #344D70;
+  --color-accent: #8FB5EB;
+  --color-brand-text: #6F00EE;
+  --color-border: #A9C2E5;
+  --color-on-primary: #FFFFFF;
+
+  /* Functional translucent tokens derived from the Day Mode palette */
+  --color-navbar-scrolled: rgba(198, 217, 245, 0.95);
+  --color-backdrop: rgba(23, 40, 68, 0.65);
+  --color-placeholder: rgba(52, 77, 112, 0.65);
+  --color-accent-tint: rgba(143, 181, 235, 0.35);
+  --color-accent-tint-strong: rgba(143, 181, 235, 0.50);
+  --color-row-hover: rgba(198, 217, 245, 0.70);
+
+  /* 3D Button System Tokens (Light Mode - Royal Ice Blue & Vivid Indigo) */
+  --btn-primary-bg: #6F00EE;
+  --btn-primary-edge: #46009E;
+  --btn-primary-shadow: rgba(111, 0, 238, 0.28);
+  --btn-primary-shadow-hover: rgba(111, 0, 238, 0.42);
+  --btn-primary-shadow-active: rgba(111, 0, 238, 0.18);
+  --btn-primary-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.38);
+
+  --btn-surface-edge: #8FB5EB;
+  --btn-surface-shadow: rgba(23, 40, 68, 0.10);
+  --btn-surface-shadow-hover: rgba(23, 40, 68, 0.18);
+  --btn-surface-shadow-active: rgba(23, 40, 68, 0.06);
+  --btn-surface-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.90);
+
+  --btn-accent-edge: #628CC8;
+  --btn-accent-shadow: rgba(143, 181, 235, 0.35);
+
+  --btn-control-edge: #8FB5EB;
+  --btn-control-shadow: rgba(23, 40, 68, 0.12);
+
+  /* Global Card "Ink on Glass" Design Tokens — Day Mode (Light Theme) */
+  --card-title: #081426;
+  --card-description: #243A55;
+  --card-bullet: #415873;
+  --card-bullet-marker: #7C3AED;
+  --card-cta: #6D28D9;
+  --card-cta-hover: #5B21B6;
+  --card-divider: rgba(8, 20, 38, 0.18);
+  --card-glass-surface: rgba(255, 255, 255, 0.20);
+  --card-contrast-gradient: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.30)
+  );
+  --card-text-shadow: 0 1px 3px rgba(255, 255, 255, 0.35);
+
+  /* Corporate Card Background Silhouette - Light Mode */
+  --corporate-card-silhouette-opacity: 0.50;
+  --corporate-card-silhouette-opacity-hover: 0.68;
+  --corporate-card-silhouette-filter: contrast(115%);
+  --corporate-card-silhouette-blend: multiply;
+  --corporate-card-gradient: linear-gradient(
+    180deg,
+    rgba(220, 232, 250, 0.58) 0%,
+    rgba(220, 232, 250, 0.36) 45%,
+    rgba(220, 232, 250, 0.14) 100%
+  );
+
+  /* College Card Background Silhouette - Light Mode */
+  --college-card-silhouette-opacity: 0.52;
+  --college-card-silhouette-opacity-hover: 0.70;
+  --college-card-silhouette-filter: contrast(115%);
+  --college-card-silhouette-blend: multiply;
+  --college-card-gradient: linear-gradient(
+    180deg,
+    rgba(220, 232, 250, 0.58) 0%,
+    rgba(220, 232, 250, 0.36) 45%,
+    rgba(220, 232, 250, 0.14) 100%
+  );
+
+  /* Student & Professional Card Background Silhouette - Light Mode */
+  --student-card-silhouette-opacity: 0.48;
+  --student-card-silhouette-opacity-hover: 0.66;
+  --student-card-silhouette-filter: contrast(115%);
+  --student-card-silhouette-blend: multiply;
+  --student-card-gradient: linear-gradient(
+    180deg,
+    rgba(220, 232, 250, 0.58) 0%,
+    rgba(220, 232, 250, 0.36) 45%,
+    rgba(220, 232, 250, 0.14) 100%
+  );
+
+  /* Programme Card Background Neural Network Profile - Light Mode */
+  --programme-card-mesh-opacity: 0.48;
+  --programme-card-mesh-opacity-hover: 0.68;
+  --programme-card-mesh-filter: contrast(115%);
+  --programme-card-mesh-blend: multiply;
+  --programme-card-gradient: linear-gradient(
+    180deg,
+    rgba(220, 232, 250, 0.88) 0%,
+    rgba(220, 232, 250, 0.52) 42%,
+    rgba(220, 232, 250, 0.18) 100%
+  );
+
+  /* Prompt Card Background - Black & White Monochrome */
+  --prompt-card-bg-opacity: 0.45;
+  --prompt-card-bg-opacity-hover: 0.65;
+  --prompt-card-bg-filter: invert(1) grayscale(100%) contrast(125%);
+  --prompt-card-bg-blend: multiply;
+  --prompt-card-gradient: linear-gradient(
+    180deg,
+    rgba(220, 232, 250, 0.88) 0%,
+    rgba(220, 232, 250, 0.52) 42%,
+    rgba(220, 232, 250, 0.18) 100%
+  );
+
+  /* Agentic AI Card Background - Black & White Monochrome */
+  --agentic-card-bg-opacity: 0.45;
+  --agentic-card-bg-opacity-hover: 0.65;
+  --agentic-card-bg-filter: invert(1) grayscale(100%) contrast(125%);
+  --agentic-card-bg-blend: multiply;
+  --agentic-card-gradient: linear-gradient(
+    180deg,
+    rgba(220, 232, 250, 0.88) 0%,
+    rgba(220, 232, 250, 0.52) 42%,
+    rgba(220, 232, 250, 0.18) 100%
+  );
+
+  /* n8n Automation Card Background - Black & White Monochrome */
+  --n8n-card-bg-opacity: 0.45;
+  --n8n-card-bg-opacity-hover: 0.65;
+  --n8n-card-bg-filter: invert(1) grayscale(100%) contrast(125%);
+  --n8n-card-bg-blend: multiply;
+  --n8n-card-gradient: linear-gradient(
+    180deg,
+    rgba(220, 232, 250, 0.88) 0%,
+    rgba(220, 232, 250, 0.52) 42%,
+    rgba(220, 232, 250, 0.18) 100%
+  );
+
+  /* GenAI Workplace Card Background - Black & White Monochrome */
+  --genai-card-bg-opacity: 0.45;
+  --genai-card-bg-opacity-hover: 0.65;
+  --genai-card-bg-filter: invert(1) grayscale(100%) contrast(125%);
+  --genai-card-bg-blend: multiply;
+  --genai-card-gradient: linear-gradient(
+    180deg,
+    rgba(220, 232, 250, 0.88) 0%,
+    rgba(220, 232, 250, 0.52) 42%,
+    rgba(220, 232, 250, 0.18) 100%
+  );
+
+  /* Project Card Background - Black & White Monochrome */
+  --project-card-bg-opacity: 0.45;
+  --project-card-bg-opacity-hover: 0.65;
+  --project-card-bg-filter: invert(1) grayscale(100%) contrast(125%);
+  --project-card-bg-blend: multiply;
+  --project-card-gradient: linear-gradient(
+    180deg,
+    rgba(220, 232, 250, 0.88) 0%,
+    rgba(220, 232, 250, 0.52) 42%,
+    rgba(220, 232, 250, 0.18) 100%
+  );
+
+  /* Hero Architecture Image - Light Mode Theme Compatibility */
+  --hero-img-filter: invert(1) hue-rotate(180deg) saturate(1.2) contrast(1.06);
+  --hero-img-blend: multiply;
+  --hero-img-opacity: 0.94;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Mandatory Night Mode Palette */
+  --color-background: #0B1220;
+  --color-surface: #111C30;
+  --color-surface-elevated: #172844;
+  --color-card-nested: #172844;
+  --color-input-bg: #0B1220;
+  --color-surface-contrast: #111C30;
+  --color-contrast-nested: #172844;
+  --color-contrast-heading: #F2F5FF;
+  --color-contrast-text: #B8C7E0;
+  --color-primary: #6F00EE;
+  --color-primary-hover: #8B3DFF;
+  --color-heading: #F2F5FF;
+  --color-text: #B8C7E0;
+  --color-accent: #8FB5EB;
+  --color-brand-text: #8FB5EB;
+  --color-border: #30425E;
+  --color-on-primary: #FFFFFF;
+
+  /* Functional translucent tokens derived from the Night Mode palette */
+  --color-navbar-scrolled: rgba(11, 18, 32, 0.95);
+  --color-backdrop: rgba(11, 18, 32, 0.80);
+  --color-placeholder: rgba(184, 199, 224, 0.60);
+  --color-accent-tint: rgba(143, 181, 235, 0.14);
+  --color-accent-tint-strong: rgba(143, 181, 235, 0.24);
+  --color-row-hover: rgba(17, 28, 48, 0.75);
+
+  /* 3D Button System Tokens (Dark Mode - Midnight Navy & Vivid Indigo) */
+  --btn-primary-bg: #6F00EE;
+  --btn-primary-edge: #38007D;
+  --btn-primary-shadow: rgba(111, 0, 238, 0.45);
+  --btn-primary-shadow-hover: rgba(139, 61, 255, 0.55);
+  --btn-primary-shadow-active: rgba(111, 0, 238, 0.25);
+  --btn-primary-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
+
+  --btn-surface-edge: #09101C;
+  --btn-surface-shadow: rgba(0, 0, 0, 0.48);
+  --btn-surface-shadow-hover: rgba(0, 0, 0, 0.68);
+  --btn-surface-shadow-active: rgba(0, 0, 0, 0.25);
+  --btn-surface-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+
+  --btn-accent-edge: #527BB5;
+  --btn-accent-shadow: rgba(143, 181, 235, 0.25);
+
+  --btn-control-edge: #09101C;
+  --btn-control-shadow: rgba(0, 0, 0, 0.48);
+
+  /* Global Card "Ink on Glass" Design Tokens — Night Mode (Dark Theme) */
+  --card-title: #F4F7FB;
+  --card-description: #D5DEEA;
+  --card-bullet: #B5C4D6;
+  --card-bullet-marker: #A78BFA;
+  --card-cta: #A78BFA;
+  --card-cta-hover: #C4B5FD;
+  --card-divider: rgba(255, 255, 255, 0.18);
+  --card-glass-surface: rgba(255, 255, 255, 0.08);
+  --card-contrast-gradient: linear-gradient(
+    180deg,
+    rgba(4, 10, 20, 0.12),
+    rgba(4, 10, 20, 0.48)
+  );
+  --card-text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+
+  /* Corporate Card Background Silhouette - Dark Mode */
+  --corporate-card-silhouette-opacity: 0.42;
+  --corporate-card-silhouette-opacity-hover: 0.58;
+  --corporate-card-silhouette-filter: grayscale(100%) brightness(0.75) contrast(125%);
+  --corporate-card-silhouette-blend: luminosity;
+  --corporate-card-gradient: linear-gradient(
+    180deg,
+    rgba(23, 40, 68, 0.64) 0%,
+    rgba(23, 40, 68, 0.36) 48%,
+    rgba(17, 28, 48, 0.20) 100%
+  );
+
+  /* College Card Background Silhouette - Dark Mode */
+  --college-card-silhouette-opacity: 0.45;
+  --college-card-silhouette-opacity-hover: 0.62;
+  --college-card-silhouette-filter: grayscale(100%) brightness(0.72) contrast(125%);
+  --college-card-silhouette-blend: luminosity;
+  --college-card-gradient: linear-gradient(
+    180deg,
+    rgba(23, 40, 68, 0.64) 0%,
+    rgba(23, 40, 68, 0.36) 48%,
+    rgba(17, 28, 48, 0.20) 100%
+  );
+
+  /* Student & Professional Card Background Silhouette - Dark Mode */
+  --student-card-silhouette-opacity: 0.44;
+  --student-card-silhouette-opacity-hover: 0.60;
+  --student-card-silhouette-filter: grayscale(100%) brightness(0.75) contrast(125%);
+  --student-card-silhouette-blend: luminosity;
+  --student-card-gradient: linear-gradient(
+    180deg,
+    rgba(23, 40, 68, 0.64) 0%,
+    rgba(23, 40, 68, 0.36) 48%,
+    rgba(17, 28, 48, 0.20) 100%
+  );
+
+  /* Programme Card Background Neural Network Profile - Dark Mode */
+  --programme-card-mesh-opacity: 0.44;
+  --programme-card-mesh-opacity-hover: 0.60;
+  --programme-card-mesh-filter: grayscale(100%) brightness(0.75) contrast(125%);
+  --programme-card-mesh-blend: luminosity;
+  --programme-card-gradient: linear-gradient(
+    180deg,
+    rgba(23, 40, 68, 0.86) 0%,
+    rgba(23, 40, 68, 0.48) 45%,
+    rgba(17, 28, 48, 0.32) 100%
+  );
+
+  /* Prompt Card Background - Black & White Monochrome (Dark Mode) */
+  --prompt-card-bg-opacity: 0.46;
+  --prompt-card-bg-opacity-hover: 0.64;
+  --prompt-card-bg-filter: grayscale(100%) brightness(0.92) contrast(125%);
+  --prompt-card-bg-blend: luminosity;
+  --prompt-card-gradient: linear-gradient(
+    180deg,
+    rgba(23, 40, 68, 0.84) 0%,
+    rgba(23, 40, 68, 0.46) 45%,
+    rgba(17, 28, 48, 0.28) 100%
+  );
+
+  /* Agentic AI Card Background - Black & White Monochrome (Dark Mode) */
+  --agentic-card-bg-opacity: 0.46;
+  --agentic-card-bg-opacity-hover: 0.64;
+  --agentic-card-bg-filter: grayscale(100%) brightness(0.95) contrast(125%);
+  --agentic-card-bg-blend: luminosity;
+  --agentic-card-gradient: linear-gradient(
+    180deg,
+    rgba(23, 40, 68, 0.84) 0%,
+    rgba(23, 40, 68, 0.46) 45%,
+    rgba(17, 28, 48, 0.28) 100%
+  );
+
+  /* n8n Automation Card Background - Black & White Monochrome (Dark Mode) */
+  --n8n-card-bg-opacity: 0.46;
+  --n8n-card-bg-opacity-hover: 0.64;
+  --n8n-card-bg-filter: grayscale(100%) brightness(0.95) contrast(125%);
+  --n8n-card-bg-blend: luminosity;
+  --n8n-card-gradient: linear-gradient(
+    180deg,
+    rgba(23, 40, 68, 0.84) 0%,
+    rgba(23, 40, 68, 0.46) 45%,
+    rgba(17, 28, 48, 0.28) 100%
+  );
+
+  /* GenAI Workplace Card Background - Black & White Monochrome (Dark Mode) */
+  --genai-card-bg-opacity: 0.44;
+  --genai-card-bg-opacity-hover: 0.62;
+  --genai-card-bg-filter: grayscale(100%) brightness(0.88) contrast(125%);
+  --genai-card-bg-blend: luminosity;
+  --genai-card-gradient: linear-gradient(
+    180deg,
+    rgba(23, 40, 68, 0.85) 0%,
+    rgba(23, 40, 68, 0.48) 45%,
+    rgba(17, 28, 48, 0.30) 100%
+  );
+
+  /* Project Card Background - Black & White Monochrome (Dark Mode) */
+  --project-card-bg-opacity: 0.46;
+  --project-card-bg-opacity-hover: 0.64;
+  --project-card-bg-filter: grayscale(100%) brightness(0.92) contrast(125%);
+  --project-card-bg-blend: luminosity;
+  --project-card-gradient: linear-gradient(
+    180deg,
+    rgba(23, 40, 68, 0.85) 0%,
+    rgba(23, 40, 68, 0.48) 45%,
+    rgba(17, 28, 48, 0.30) 100%
+  );
+
+  /* Hero Architecture Image - Dark Mode Theme Compatibility */
+  --hero-img-filter: brightness(0.96) contrast(1.05) saturate(1.05);
+  --hero-img-blend: normal;
+  --hero-img-opacity: 0.96;
+}
+
+.hero-architecture-img {
+  filter: var(--hero-img-filter);
+  mix-blend-mode: var(--hero-img-blend);
+  opacity: var(--hero-img-opacity);
+}
+
+html,
+body {
+  font-family: 'Exo 2', sans-serif;
+  color: var(--color-heading);
+  background-color: var(--color-background);
+}
+
+button,
+input,
+select,
+textarea,
+optgroup {
+  font-family: 'Exo 2', sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  header,
+  footer,
+  main,
+  section,
+  div,
+  table,
+  tr,
+  td,
+  th,
+  input,
+  select,
+  textarea,
+  button,
+  a {
+    transition-property: background-color, border-color, color;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom subtle scrollbar coordinated with active theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   THEME TOGGLE STABILITY & DUAL-LAYER CLONE RULES
+   ========================================================================== */
+
+@keyframes themeRootCrossFadeSlide {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-root-container.theme-transitioning,
+#root.theme-transitioning:not(:has(.app-root-container)) {
+  /* Keep container rock-solid without opacity or coordinate jumps during transitions */
+  will-change: auto;
+}
+
+#theme-reveal-clone-layer,
+#theme-reveal-clone-layer * {
+  /* Instant color assignment inside clone to prevent transition lag */
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-root-container.theme-transitioning,
+  #root.theme-transitioning {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   CORPORATE CARD BACKGROUND SILHOUETTE (HIGH-VISIBILITY THEME INTEGRATION)
+   ========================================================================== */
+
+.corporate-card-silhouette {
+  opacity: var(--corporate-card-silhouette-opacity);
+  filter: var(--corporate-card-silhouette-filter);
+  mix-blend-mode: var(--corporate-card-silhouette-blend);
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .corporate-card-silhouette {
+  opacity: var(--corporate-card-silhouette-opacity-hover);
+  transform: scale(1.03) translateZ(0);
+}
+
+.corporate-card-scrim {
+  background-color: var(--card-glass-surface);
+  background-image: var(--card-contrast-gradient), var(--corporate-card-gradient);
+}
+
+.college-card-silhouette {
+  opacity: var(--college-card-silhouette-opacity);
+  filter: var(--college-card-silhouette-filter);
+  mix-blend-mode: var(--college-card-silhouette-blend);
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .college-card-silhouette {
+  opacity: var(--college-card-silhouette-opacity-hover);
+  transform: scale(1.03) translateZ(0);
+}
+
+.college-card-scrim {
+  background-color: var(--card-glass-surface);
+  background-image: var(--card-contrast-gradient), var(--college-card-gradient);
+}
+
+.student-card-silhouette {
+  opacity: var(--student-card-silhouette-opacity);
+  filter: var(--student-card-silhouette-filter);
+  mix-blend-mode: var(--student-card-silhouette-blend);
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .student-card-silhouette {
+  opacity: var(--student-card-silhouette-opacity-hover);
+  transform: scale(1.03) translateZ(0);
+}
+
+.student-card-scrim {
+  background-color: var(--card-glass-surface);
+  background-image: var(--card-contrast-gradient), var(--student-card-gradient);
+}
+
+/* ==========================================================================
+   GLOBAL CARDS: "INK ON GLASS" TYPOGRAPHY & COLOR HIERARCHY
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --card-title: #F4F7FB;
+    --card-description: #D5DEEA;
+    --card-bullet: #B5C4D6;
+    --card-bullet-marker: #A78BFA;
+    --card-cta: #A78BFA;
+    --card-cta-hover: #C4B5FD;
+    --card-divider: rgba(255, 255, 255, 0.18);
+    --card-glass-surface: rgba(255, 255, 255, 0.08);
+    --card-contrast-gradient: linear-gradient(
+      180deg,
+      rgba(4, 10, 20, 0.12),
+      rgba(4, 10, 20, 0.48)
+    );
+    --card-text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* Permanent dark-surface contrast cards retain dark-mode Ink-on-Glass tokens in both modes */
+.ink-card-contrast,
+[class*="bg-[var(--color-surface-contrast)]"] {
+  --card-title: #F4F7FB;
+  --card-description: #D5DEEA;
+  --card-bullet: #B5C4D6;
+  --card-bullet-marker: #A78BFA;
+  --card-cta: #A78BFA;
+  --card-cta-hover: #C4B5FD;
+  --card-divider: rgba(255, 255, 255, 0.18);
+  --card-glass-surface: rgba(255, 255, 255, 0.08);
+  --card-text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.card-title,
+.audience-card-title {
+  color: var(--card-title);
+  text-shadow: var(--card-text-shadow);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.group:hover .card-title-interactive {
+  color: var(--card-cta);
+}
+
+.card-description,
+.audience-card-description {
+  color: var(--card-description);
+  text-shadow: var(--card-text-shadow);
+  font-weight: 500;
+  line-height: 1.625;
+}
+
+.card-bullet,
+.audience-card-bullet {
+  color: var(--card-bullet);
+  text-shadow: var(--card-text-shadow);
+  font-weight: 500;
+}
+
+.card-bullet-marker,
+.audience-card-bullet-marker {
+  color: var(--card-bullet-marker);
+  font-weight: 700;
+}
+
+.card-divider,
+.audience-card-divider {
+  border-color: var(--card-divider);
+}
+
+.card-cta,
+.audience-card-cta,
+button[data-no-3d].card-cta,
+button[data-no-3d].audience-card-cta {
+  color: var(--card-cta);
+  text-shadow: var(--card-text-shadow);
+  font-weight: 600;
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease,
+    opacity 180ms ease !important;
+}
+
+.card-cta:hover,
+.audience-card-cta:hover,
+button[data-no-3d].card-cta:hover,
+button[data-no-3d].audience-card-cta:hover,
+.card-cta:focus-visible,
+.audience-card-cta:focus-visible,
+button[data-no-3d].card-cta:focus-visible,
+button[data-no-3d].audience-card-cta:focus-visible,
+.group:hover .card-cta-group {
+  color: var(--card-cta-hover);
+}
+
+.programme-card-mesh {
+  opacity: var(--programme-card-mesh-opacity);
+  filter: var(--programme-card-mesh-filter);
+  mix-blend-mode: var(--programme-card-mesh-blend);
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .programme-card-mesh {
+  opacity: var(--programme-card-mesh-opacity-hover);
+  transform: scale(1.04) translateZ(0);
+}
+
+.programme-card-scrim {
+  background-color: var(--card-glass-surface);
+  background-image: var(--card-contrast-gradient), var(--programme-card-gradient);
+}
+
+.prompt-card-bg {
+  opacity: var(--prompt-card-bg-opacity);
+  filter: var(--prompt-card-bg-filter);
+  mix-blend-mode: var(--prompt-card-bg-blend);
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .prompt-card-bg {
+  opacity: var(--prompt-card-bg-opacity-hover);
+  transform: scale(1.04) translateZ(0);
+}
+
+.prompt-card-scrim {
+  background-color: var(--card-glass-surface);
+  background-image: var(--card-contrast-gradient), var(--prompt-card-gradient);
+}
+
+.agentic-card-bg {
+  opacity: var(--agentic-card-bg-opacity);
+  filter: var(--agentic-card-bg-filter);
+  mix-blend-mode: var(--agentic-card-bg-blend);
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .agentic-card-bg {
+  opacity: var(--agentic-card-bg-opacity-hover);
+  transform: scale(1.04) translateZ(0);
+}
+
+.agentic-card-scrim {
+  background-color: var(--card-glass-surface);
+  background-image: var(--card-contrast-gradient), var(--agentic-card-gradient);
+}
+
+.n8n-card-bg {
+  opacity: var(--n8n-card-bg-opacity);
+  filter: var(--n8n-card-bg-filter);
+  mix-blend-mode: var(--n8n-card-bg-blend);
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .n8n-card-bg {
+  opacity: var(--n8n-card-bg-opacity-hover);
+  transform: scale(1.04) translateZ(0);
+}
+
+.n8n-card-scrim {
+  background-color: var(--card-glass-surface);
+  background-image: var(--card-contrast-gradient), var(--n8n-card-gradient);
+}
+
+.genai-card-bg {
+  opacity: var(--genai-card-bg-opacity);
+  filter: var(--genai-card-bg-filter);
+  mix-blend-mode: var(--genai-card-bg-blend);
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .genai-card-bg {
+  opacity: var(--genai-card-bg-opacity-hover);
+  transform: scale(1.04) translateZ(0);
+}
+
+.genai-card-scrim {
+  background-color: var(--card-glass-surface);
+  background-image: var(--card-contrast-gradient), var(--genai-card-gradient);
+}
+
+.project-card-bg {
+  opacity: var(--project-card-bg-opacity);
+  filter: var(--project-card-bg-filter);
+  mix-blend-mode: var(--project-card-bg-blend);
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .project-card-bg {
+  opacity: var(--project-card-bg-opacity-hover);
+  transform: scale(1.04) translateZ(0);
+}
+
+.project-card-scrim {
+  background-color: var(--card-glass-surface);
+  background-image: var(--card-contrast-gradient), var(--project-card-gradient);
+}
+
+/* ==========================================================================
+   GLOBAL 3D BUTTON ENGINE: PRECISION TACTILE PHYSICAL ELEVATION & PRESSED PHYSICS
+   ========================================================================== */
+
+/* Universal 3D button reset & hardware acceleration */
+button:not([data-no-3d]),
+.btn-3d,
+a.btn-3d {
+  position: relative;
+  will-change: transform, box-shadow;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Prevent horizontal/vertical layout shifts */
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* Override any legacy active:scale utility classes so true 3D physical displacement rules */
+button,
+button:active,
+.btn-3d,
+.btn-3d:active,
+a.btn-3d,
+a.btn-3d:active {
+  --tw-scale-x: 1 !important;
+  --tw-scale-y: 1 !important;
+  scale: 1 !important;
+}
+
+/* Base smooth transition for physical 3D elevation */
+@media (prefers-reduced-motion: no-preference) {
+  button:not([data-no-3d]),
+  .btn-3d,
+  a.btn-3d {
+    transition:
+      transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 160ms cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 160ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 160ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. PRIMARY 3D BUTTONS (Vivid Indigo / Call To Action / High Contrast)
+   -------------------------------------------------------------------------- */
+.btn-3d-primary,
+button:is(
+  [class*="bg-[var(--color-primary)]"],
+  [class*="bg-primary"],
+  [class*="bg-[#6F00EE]"],
+  [class*="bg-black"]
+):not([data-no-3d]),
+button[type="submit"]:not([class*="bg-transparent"]):not([class*="bg-[var(--color-surface"]):not([data-no-3d]),
+a:is(
+  [class*="bg-[var(--color-primary)]"],
+  [class*="bg-primary"],
+  [class*="bg-[#6F00EE]"]
+):not([data-no-3d]) {
+  transform: translateY(0);
+  box-shadow:
+    var(--btn-primary-highlight),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.22),
+    0 3.5px 0 0 var(--btn-primary-edge),
+    0 6px 14px -2px var(--btn-primary-shadow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-3d-primary:hover:not(:disabled),
+  button:is(
+    [class*="bg-[var(--color-primary)]"],
+    [class*="bg-primary"],
+    [class*="bg-[#6F00EE]"],
+    [class*="bg-black"]
+  ):not([data-no-3d]):hover:not(:disabled),
+  button[type="submit"]:not([class*="bg-transparent"]):not([class*="bg-[var(--color-surface"]):not([data-no-3d]):hover:not(:disabled),
+  a:is(
+    [class*="bg-[var(--color-primary)]"],
+    [class*="bg-primary"],
+    [class*="bg-[#6F00EE]"]
+  ):not([data-no-3d]):hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.52),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.22),
+      0 5.5px 0 0 var(--btn-primary-edge),
+      0 12px 22px -3px var(--btn-primary-shadow-hover);
+  }
+}
+
+.btn-3d-primary:active:not(:disabled),
+button:is(
+  [class*="bg-[var(--color-primary)]"],
+  [class*="bg-primary"],
+  [class*="bg-[#6F00EE]"],
+  [class*="bg-black"]
+):not([data-no-3d]):active:not(:disabled),
+button[type="submit"]:not([class*="bg-transparent"]):not([class*="bg-[var(--color-surface"]):not([data-no-3d]):active:not(:disabled),
+a:is(
+  [class*="bg-[var(--color-primary)]"],
+  [class*="bg-primary"],
+  [class*="bg-[#6F00EE]"]
+):not([data-no-3d]):active {
+  transform: translateY(2.5px) !important;
+  box-shadow:
+    inset 0 2.5px 5px 0 rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 1px 0 0 var(--btn-primary-edge),
+    0 2px 4px 0 var(--btn-primary-shadow-active) !important;
+  transition-duration: 70ms !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. SECONDARY / SURFACE 3D BUTTONS (Elevated Soft Blue / White / Slate Surfaces)
+   -------------------------------------------------------------------------- */
+.btn-3d-secondary,
+button:is(
+  [class*="bg-[var(--color-surface"],
+  [class*="bg-[var(--color-input-bg)"],
+  [class*="border-[var(--color-border)]"]
+):is([class*="px-"], [class*="py-"]):not([class*="bg-[var(--color-primary)"]):not([class*="bg-[#6F00EE]"]):not([class*="bg-black"]):not([class*="text-left"]):not([class*="underline"]):not([data-no-3d]),
+a:is(
+  [class*="bg-[var(--color-surface"],
+  [class*="bg-[var(--color-input-bg)"]
+):is([class*="px-"], [class*="py-"]):not([data-no-3d]) {
+  transform: translateY(0);
+  box-shadow:
+    var(--btn-surface-highlight),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.08),
+    0 3px 0 0 var(--btn-surface-edge),
+    0 4px 10px -1px var(--btn-surface-shadow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-3d-secondary:hover:not(:disabled),
+  button:is(
+    [class*="bg-[var(--color-surface"],
+    [class*="bg-[var(--color-input-bg)"],
+    [class*="border-[var(--color-border)]"]
+  ):is([class*="px-"], [class*="py-"]):not([class*="bg-[var(--color-primary)"]):not([class*="bg-[#6F00EE]"]):not([class*="bg-black"]):not([class*="text-left"]):not([class*="underline"]):not([data-no-3d]):hover:not(:disabled),
+  a:is(
+    [class*="bg-[var(--color-surface"],
+    [class*="bg-[var(--color-input-bg)"]
+  ):is([class*="px-"], [class*="py-"]):not([data-no-3d]):hover {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--btn-surface-highlight),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.08),
+      0 5px 0 0 var(--btn-surface-edge),
+      0 8px 18px -2px var(--btn-surface-shadow-hover);
+  }
+}
+
+.btn-3d-secondary:active:not(:disabled),
+button:is(
+  [class*="bg-[var(--color-surface"],
+  [class*="bg-[var(--color-input-bg)"],
+  [class*="border-[var(--color-border)]"]
+):is([class*="px-"], [class*="py-"]):not([class*="bg-[var(--color-primary)"]):not([class*="bg-[#6F00EE]"]):not([class*="bg-black"]):not([class*="text-left"]):not([class*="underline"]):not([data-no-3d]):active:not(:disabled),
+a:is(
+  [class*="bg-[var(--color-surface"],
+  [class*="bg-[var(--color-input-bg)"]
+):is([class*="px-"], [class*="py-"]):not([data-no-3d]):active {
+  transform: translateY(2px) !important;
+  box-shadow:
+    inset 0 2px 4px 0 rgba(23, 40, 68, 0.18),
+    0 1px 0 0 var(--btn-surface-edge),
+    0 1px 3px 0 var(--btn-surface-shadow-active) !important;
+  transition-duration: 70ms !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. CONTROL / ICON / CIRCULAR 3D BUTTONS (ThemeToggle, Modals, Arrows)
+   -------------------------------------------------------------------------- */
+.btn-3d-control,
+.btn-3d-icon,
+button:is(
+  [class*="rounded-full"],
+  [class*="w-9 h-9"],
+  [class*="w-10 h-10"],
+  [class*="p-1.5"],
+  [class*="p-2"],
+  [class*="p-2.5"]
+):not([class*="px-3"]):not([class*="px-4"]):not([class*="px-5"]):not([class*="px-6"]):not([class*="text-left"]):not([class*="underline"]):not([data-no-3d]) {
+  transform: translateY(0);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.40),
+    0 2.5px 0 0 var(--btn-control-edge),
+    0 3px 8px -1px var(--btn-control-shadow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-3d-control:hover:not(:disabled),
+  .btn-3d-icon:hover:not(:disabled),
+  button:is(
+    [class*="rounded-full"],
+    [class*="w-9 h-9"],
+    [class*="w-10 h-10"],
+    [class*="p-1.5"],
+    [class*="p-2"],
+    [class*="p-2.5"]
+  ):not([class*="px-3"]):not([class*="px-4"]):not([class*="px-5"]):not([class*="px-6"]):not([class*="text-left"]):not([class*="underline"]):not([data-no-3d]):hover:not(:disabled) {
+    transform: translateY(-1.5px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.55),
+      0 4px 0 0 var(--btn-control-edge),
+      0 6px 12px -1px var(--btn-control-shadow);
+  }
+}
+
+.btn-3d-control:active:not(:disabled),
+.btn-3d-icon:active:not(:disabled),
+button:is(
+  [class*="rounded-full"],
+  [class*="w-9 h-9"],
+  [class*="w-10 h-10"],
+  [class*="p-1.5"],
+  [class*="p-2"],
+  [class*="p-2.5"]
+):not([class*="px-3"]):not([class*="px-4"]):not([class*="px-5"]):not([class*="px-6"]):not([class*="text-left"]):not([class*="underline"]):not([data-no-3d]):active:not(:disabled) {
+  transform: translateY(1.5px) !important;
+  box-shadow:
+    inset 0 1.5px 3px 0 rgba(0, 0, 0, 0.22),
+    0 0.5px 0 0 var(--btn-control-edge),
+    0 1px 2px 0 var(--btn-control-shadow) !important;
+  transition-duration: 70ms !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. DISABLED / INACTIVE BUTTONS
+   -------------------------------------------------------------------------- */
+button:disabled,
+button[aria-disabled="true"],
+.btn-3d:disabled {
+  transform: none !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  opacity: 0.55 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. REDUCED MOTION PREFERENCE
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  button:not([data-no-3d]),
+  .btn-3d,
+  .btn-3d-primary,
+  .btn-3d-secondary,
+  .btn-3d-control,
+  .btn-3d-icon,
+  a.btn-3d {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+button[data-no-3d],
+button[data-no-3d]:hover,
+button[data-no-3d]:active,
+button[data-no-3d]:focus,
+button[data-no-3d]:focus-visible {
+  transform: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+  outline: none !important;
+  scale: 1 !important;
+}
+
+/* ==========================================================================
+   OUR METHODOLOGY: 3D SPATIAL LEARNING ENVIRONMENT (THEME-ADAPTIVE SCOPED)
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --methodology-stage-bg:
+    radial-gradient(120% 95% at 50% 0%, rgba(255, 255, 255, 0.55) 0%, rgba(143, 181, 235, 0.35) 52%, rgba(198, 217, 245, 0.85) 100%),
+    linear-gradient(165deg, #DCE8FA 0%, #D0E1F9 55%, #C6D9F5 100%);
+  --methodology-stage-border: #A9C2E5;
+  --methodology-stage-shadow:
+    0 20px 40px -14px rgba(23, 40, 68, 0.14),
+    0 6px 0 0 #8FB5EB,
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.90),
+    inset 0 -1px 0 0 rgba(143, 181, 235, 0.45);
+  --methodology-floor-line-x: rgba(52, 77, 112, 0.12);
+  --methodology-floor-line-y: rgba(111, 0, 238, 0.09);
+  --methodology-horizon-gradient: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(169, 194, 229, 0.6) 25%,
+    rgba(111, 0, 238, 0.45) 50%,
+    rgba(169, 194, 229, 0.6) 75%,
+    transparent 100%
+  );
+  --methodology-card-bg: linear-gradient(
+    160deg,
+    rgba(235, 243, 253, 0.92) 0%,
+    rgba(220, 232, 250, 0.94) 60%,
+    rgba(198, 217, 245, 0.96) 100%
+  );
+  --methodology-card-border: #A9C2E5;
+  --methodology-card-border-top: rgba(255, 255, 255, 0.95);
+  --methodology-card-border-bottom: #8FB5EB;
+  --methodology-card-shadow:
+    0 12px 24px -8px rgba(23, 40, 68, 0.14),
+    0 5px 0 0 #8FB5EB,
+    0 6px 0 0 rgba(23, 40, 68, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+  --methodology-card-backplate-bg: linear-gradient(180deg, rgba(143, 181, 235, 0.35), rgba(169, 194, 229, 0.55));
+  --methodology-card-backplate-border: #8FB5EB;
+  --methodology-card-hover-border: #6F00EE;
+  --methodology-card-hover-shadow:
+    0 18px 32px -8px rgba(23, 40, 68, 0.22),
+    0 7px 0 0 #628CC8,
+    0 8px 0 0 rgba(111, 0, 238, 0.28),
+    inset 0 1px 0 0 #FFFFFF;
+  --methodology-badge-bg: linear-gradient(180deg, #6F00EE 0%, #5600B8 100%);
+  --methodology-badge-border: #46009E;
+  --methodology-badge-text: #FFFFFF;
+  --methodology-badge-shadow:
+    0 2.5px 0 0 #38007D,
+    0 4px 8px 0 rgba(111, 0, 238, 0.24),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+  --methodology-accent-primary: #6F00EE;
+  --methodology-accent-secondary: #344D70;
+  --methodology-node-fill: #DCE8FA;
+  --methodology-divider: var(--card-divider);
+  --methodology-dot-inactive: rgba(52, 77, 112, 0.22);
+  --methodology-dot-passed: rgba(52, 77, 112, 0.52);
+}
+
+[data-theme="dark"] {
+  --methodology-stage-bg:
+    radial-gradient(120% 95% at 50% 0%, rgba(56, 189, 248, 0.11) 0%, rgba(23, 40, 68, 0.45) 48%, rgba(11, 18, 32, 0.96) 100%),
+    linear-gradient(165deg, #111C30 0%, #0B1220 55%, #09101C 100%);
+  --methodology-stage-border: rgba(143, 181, 235, 0.28);
+  --methodology-stage-shadow:
+    0 24px 48px -12px rgba(7, 12, 22, 0.65),
+    0 6px 0 0 #09101C,
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 0 rgba(56, 189, 248, 0.14);
+  --methodology-floor-line-x: rgba(143, 181, 235, 0.08);
+  --methodology-floor-line-y: rgba(56, 189, 248, 0.08);
+  --methodology-horizon-gradient: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(143, 181, 235, 0.35) 25%,
+    rgba(56, 189, 248, 0.55) 50%,
+    rgba(143, 181, 235, 0.35) 75%,
+    transparent 100%
+  );
+  --methodology-card-bg: linear-gradient(
+    160deg,
+    rgba(23, 40, 68, 0.84) 0%,
+    rgba(17, 28, 48, 0.88) 60%,
+    rgba(11, 18, 32, 0.94) 100%
+  );
+  --methodology-card-border: rgba(143, 181, 235, 0.26);
+  --methodology-card-border-top: rgba(184, 199, 224, 0.38);
+  --methodology-card-border-bottom: rgba(9, 16, 28, 0.9);
+  --methodology-card-shadow:
+    0 16px 32px -10px rgba(4, 8, 16, 0.72),
+    0 6px 0 0 #09101C,
+    0 7px 0 0 rgba(143, 181, 235, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 24px 0 rgba(56, 189, 248, 0.04);
+  --methodology-card-backplate-bg: linear-gradient(180deg, rgba(143, 181, 235, 0.07), rgba(11, 18, 32, 0.65));
+  --methodology-card-backplate-border: rgba(143, 181, 235, 0.14);
+  --methodology-card-hover-border: rgba(56, 189, 248, 0.52);
+  --methodology-card-hover-shadow:
+    0 22px 40px -10px rgba(4, 8, 16, 0.82),
+    0 8px 0 0 #09101C,
+    0 9px 0 0 rgba(56, 189, 248, 0.38),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 28px 0 rgba(56, 189, 248, 0.08);
+  --methodology-badge-bg: linear-gradient(180deg, #1E3458 0%, #111C30 100%);
+  --methodology-badge-border: rgba(56, 189, 248, 0.42);
+  --methodology-badge-text: #F2F5FF;
+  --methodology-badge-shadow:
+    0 3px 0 0 #09101C,
+    0 4px 8px 0 rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+  --methodology-accent-primary: #38BDF8;
+  --methodology-accent-secondary: #8FB5EB;
+  --methodology-node-fill: #0B1220;
+  --methodology-divider: var(--card-divider);
+  --methodology-dot-inactive: rgba(143, 181, 235, 0.22);
+  --methodology-dot-passed: rgba(143, 181, 235, 0.55);
+}
+
+.methodology-spatial-stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--methodology-stage-bg);
+  border: 1px solid var(--methodology-stage-border);
+  box-shadow: var(--methodology-stage-shadow);
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+/* Perspective architectural floor plane */
+.methodology-spatial-floor {
+  position: absolute;
+  inset: -20% -10% -35% -10%;
+  background-image:
+    linear-gradient(to right, var(--methodology-floor-line-x) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--methodology-floor-line-y) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(900px) rotateX(64deg) translateZ(-40px);
+  transform-origin: center 65%;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 55%, #000 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 55%, #000 25%, transparent 80%);
+  pointer-events: none;
+}
+
+/* Upper ambient horizon plane */
+.methodology-spatial-horizon {
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: var(--methodology-horizon-gradient);
+  pointer-events: none;
+}
+
+/* 3D Interconnected Stage Wrapper */
+.methodology-spatial-track {
+  position: relative;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+/* Layered 3D Stage Card */
+.methodology-spatial-card {
+  position: relative;
+  background: var(--methodology-card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--methodology-card-border);
+  border-top-color: var(--methodology-card-border-top);
+  border-bottom-color: var(--methodology-card-border-bottom);
+  box-shadow: var(--methodology-card-shadow);
+  transform: translate3d(0, 0, 0) rotateX(2deg);
+  transform-style: preserve-3d;
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms ease,
+    box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Recessed 3D Backplate Plane behind each card */
+.methodology-spatial-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px -4px -8px 5px;
+  border-radius: 0.875rem;
+  background: var(--methodology-card-backplate-bg);
+  border: 1px solid var(--methodology-card-backplate-border);
+  transform: translateZ(-12px);
+  pointer-events: none;
+  z-index: -1;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), border-color 260ms ease;
+}
+
+.methodology-spatial-card:hover,
+.methodology-spatial-card:focus-within {
+  transform: translate3d(0, -5px, 12px) rotateX(0deg);
+  border-color: var(--methodology-card-hover-border);
+  box-shadow: var(--methodology-card-hover-shadow);
+}
+
+.methodology-spatial-card:hover::before,
+.methodology-spatial-card:focus-within::before {
+  border-color: var(--methodology-card-hover-border);
+}
+
+/* 3D Extruded Step Number Badge */
+.methodology-step-badge {
+  background: var(--methodology-badge-bg);
+  border: 1px solid var(--methodology-badge-border);
+  color: var(--methodology-badge-text);
+  box-shadow: var(--methodology-badge-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .methodology-spatial-card,
+  .methodology-spatial-card:hover,
+  .methodology-spatial-card:focus-within {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+
+
+
